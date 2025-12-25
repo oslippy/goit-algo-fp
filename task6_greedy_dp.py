@@ -4,7 +4,7 @@ items = {
     "hot-dog": {"cost": 30, "calories": 200},
     "pepsi": {"cost": 10, "calories": 100},
     "cola": {"cost": 15, "calories": 220},
-    "potato": {"cost": 25, "calories": 350}
+    "potato": {"cost": 25, "calories": 350},
 }
 
 
@@ -50,8 +50,9 @@ def dynamic_programming(items, budget):
     Returns:
         tuple: (list of selected items, total calories, total cost)
     """
-    items_list = [(name, info["cost"], info["calories"])
-                  for name, info in items.items()]
+    items_list = [
+        (name, info["cost"], info["calories"]) for name, info in items.items()
+    ]
     n = len(items_list)
 
     dp = [[0 for _ in range(budget + 1)] for _ in range(n + 1)]
@@ -87,9 +88,11 @@ if __name__ == "__main__":
     print("-" * 50)
     for name, info in items.items():
         ratio = info["calories"] / info["cost"]
-        print(f"  {name:12} - Вартість: {info['cost']:3}, "
-              f"Калорії: {info['calories']:3}, "
-              f"Співвідношення: {ratio:.2f}")
+        print(
+            f"  {name:12} - Вартість: {info['cost']:3}, "
+            f"Калорії: {info['calories']:3}, "
+            f"Співвідношення: {ratio:.2f}"
+        )
 
     print("\n" + "=" * 50)
 
@@ -101,7 +104,9 @@ if __name__ == "__main__":
 
         greedy_items, greedy_calories, greedy_cost = greedy_algorithm(items, budget)
         print(f"\nЖадібний алгоритм:")
-        print(f"  Вибрані страви: {', '.join(greedy_items) if greedy_items else 'немає'}")
+        print(
+            f"  Вибрані страви: {', '.join(greedy_items) if greedy_items else 'немає'}"
+        )
         print(f"  Загальна калорійність: {greedy_calories}")
         print(f"  Загальна вартість: {greedy_cost}")
 
@@ -112,9 +117,10 @@ if __name__ == "__main__":
         print(f"  Загальна вартість: {dp_cost}")
 
         print(f"\nПорівняння:")
-        print(f"  Різниця в калорійності: {dp_calories - greedy_calories} "
-              f"({'+' if dp_calories >= greedy_calories else ''}"
-              f"{(dp_calories - greedy_calories) / greedy_calories * 100:.1f}%)")
+        print(
+            f"  Різниця в калорійності: {dp_calories - greedy_calories} "
+            f"({'+' if dp_calories >= greedy_calories else ''}"
+            f"{(dp_calories - greedy_calories) / greedy_calories * 100:.1f}%)"
+        )
 
     print("\n" + "=" * 50)
-

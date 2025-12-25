@@ -1,5 +1,6 @@
 class Node:
     """Node of a singly linked list"""
+
     def __init__(self, data):
         self.data = data
         self.next = None
@@ -7,6 +8,7 @@ class Node:
 
 class LinkedList:
     """Singly linked list"""
+
     def __init__(self):
         self.head = None
 
@@ -171,4 +173,3 @@ if __name__ == "__main__":
     print(f"   Другий список: {second_sorted_list.display()}")
     merged_list = merge_linked_lists_wrapper(first_sorted_list, second_sorted_list)
     print(f"   Об'єднаний список: {merged_list.display()}\n")
-

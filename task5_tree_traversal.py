@@ -6,6 +6,7 @@ from collections import deque
 
 class Node:
     """Binary tree node"""
+
     def __init__(self, key, color="skyblue"):
         self.left = None
         self.right = None
@@ -20,12 +21,12 @@ def add_edges(graph, node, pos, x=0, y=0, layer=1):
         graph.add_node(node.id, color=node.color, label=node.val)
         if node.left:
             graph.add_edge(node.id, node.left.id)
-            l = x - 1 / 2 ** layer
+            l = x - 1 / 2**layer
             pos[node.left.id] = (l, y - 1)
             add_edges(graph, node.left, pos, x=l, y=y - 1, layer=layer + 1)
         if node.right:
             graph.add_edge(node.id, node.right.id)
-            r = x + 1 / 2 ** layer
+            r = x + 1 / 2**layer
             pos[node.right.id] = (r, y - 1)
             add_edges(graph, node.right, pos, x=r, y=y - 1, layer=layer + 1)
     return graph
@@ -113,7 +114,7 @@ def bfs_iterative(root):
     return visited
 
 
-def visualize_traversal(root, traversal_type='dfs'):
+def visualize_traversal(root, traversal_type="dfs"):
     """
     Visualizes tree traversal with color coding.
 
@@ -125,7 +126,7 @@ def visualize_traversal(root, traversal_type='dfs'):
         print("Дерево порожнє!")
         return
 
-    if traversal_type.lower() == 'dfs':
+    if traversal_type.lower() == "dfs":
         visited_nodes = dfs_iterative(root)
         title = "Обхід дерева в глибину (DFS)"
     else:
@@ -142,16 +143,26 @@ def visualize_traversal(root, traversal_type='dfs'):
 
     for node in visited_nodes:
         if node.id in tree.nodes():
-            tree.nodes[node.id]['color'] = node.color
+            tree.nodes[node.id]["color"] = node.color
 
-    colors = [tree.nodes[node]['color'] for node in tree.nodes()]
-    labels = {node: tree.nodes[node]['label'] for node in tree.nodes()}
+    colors = [tree.nodes[node]["color"] for node in tree.nodes()]
+    labels = {node: tree.nodes[node]["label"] for node in tree.nodes()}
 
     plt.figure(figsize=(14, 8))
-    nx.draw(tree, pos=pos, labels=labels, arrows=False, node_size=3000,
-            node_color=colors, with_labels=True, font_size=12, font_weight='bold',
-            edgecolors='black', linewidths=2)
-    plt.title(title, fontsize=16, fontweight='bold')
+    nx.draw(
+        tree,
+        pos=pos,
+        labels=labels,
+        arrows=False,
+        node_size=3000,
+        node_color=colors,
+        with_labels=True,
+        font_size=12,
+        font_weight="bold",
+        edgecolors="black",
+        linewidths=2,
+    )
+    plt.title(title, fontsize=16, fontweight="bold")
     plt.show()
 
     print(f"\nПорядок обходу ({traversal_type.upper()}):")
@@ -177,8 +188,7 @@ if __name__ == "__main__":
     print("\n" + "=" * 50)
 
     print("\n1. Обхід в глибину (DFS):")
-    visualize_traversal(root, 'dfs')
+    visualize_traversal(root, "dfs")
 
     print("\n2. Обхід в ширину (BFS):")
-    visualize_traversal(root, 'bfs')
-
+    visualize_traversal(root, "bfs")

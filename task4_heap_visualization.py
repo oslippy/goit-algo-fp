@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 class Node:
     """Binary tree node"""
+
     def __init__(self, key, color="skyblue"):
         self.left = None
         self.right = None
@@ -28,12 +29,12 @@ def add_edges(graph, node, pos, x=0, y=0, layer=1):
         graph.add_node(node.id, color=node.color, label=node.val)
         if node.left:
             graph.add_edge(node.id, node.left.id)
-            l = x - 1 / 2 ** layer
+            l = x - 1 / 2**layer
             pos[node.left.id] = (l, y - 1)
             add_edges(graph, node.left, pos, x=l, y=y - 1, layer=layer + 1)
         if node.right:
             graph.add_edge(node.id, node.right.id)
-            r = x + 1 / 2 ** layer
+            r = x + 1 / 2**layer
             pos[node.right.id] = (r, y - 1)
             add_edges(graph, node.right, pos, x=r, y=y - 1, layer=layer + 1)
     return graph
@@ -50,13 +51,22 @@ def draw_tree(tree_root):
     pos = {tree_root.id: (0, 0)}
     tree = add_edges(tree, tree_root, pos)
 
-    colors = [node[1]['color'] for node in tree.nodes(data=True)]
-    labels = {node[0]: node[1]['label'] for node in tree.nodes(data=True)}
+    colors = [node[1]["color"] for node in tree.nodes(data=True)]
+    labels = {node[0]: node[1]["label"] for node in tree.nodes(data=True)}
 
     plt.figure(figsize=(12, 8))
-    nx.draw(tree, pos=pos, labels=labels, arrows=False, node_size=2500,
-            node_color=colors, with_labels=True, font_size=10, font_weight='bold')
-    plt.title("Візуалізація бінарної купи", fontsize=16, fontweight='bold')
+    nx.draw(
+        tree,
+        pos=pos,
+        labels=labels,
+        arrows=False,
+        node_size=2500,
+        node_color=colors,
+        with_labels=True,
+        font_size=10,
+        font_weight="bold",
+    )
+    plt.title("Візуалізація бінарної купи", fontsize=16, fontweight="bold")
     plt.show()
 
 
@@ -112,4 +122,3 @@ if __name__ == "__main__":
     print("\nПриклад 2: Бінарна купа [10, 20, 15, 30, 25, 35, 40]")
     larger_heap_array = [10, 20, 15, 30, 25, 35, 40]
     visualize_heap(larger_heap_array)
-

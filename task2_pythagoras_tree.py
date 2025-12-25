@@ -27,9 +27,9 @@ def draw_pythagoras_tree(ax, x1, y1, x2, y2, depth, max_depth):
     square = patches.Polygon(
         [(x1, y1), (x2, y2), (x3, y3), (x4, y4)],
         closed=True,
-        edgecolor='black',
-        facecolor='lightblue',
-        linewidth=1
+        edgecolor="black",
+        facecolor="lightblue",
+        linewidth=1,
     )
     ax.add_patch(square)
 
@@ -51,12 +51,15 @@ def create_pythagoras_tree(recursion_level=5):
         recursion_level: Recursion level (number of tree levels)
     """
     fig, ax = plt.subplots(1, 1, figsize=(12, 10))
-    ax.set_aspect('equal')
-    ax.axis('off')
+    ax.set_aspect("equal")
+    ax.axis("off")
     ax.set_xlim(-5, 5)
     ax.set_ylim(0, 10)
-    ax.set_title(f'Дерево Піфагора (рівень рекурсії: {recursion_level})',
-                 fontsize=14, fontweight='bold')
+    ax.set_title(
+        f"Дерево Піфагора (рівень рекурсії: {recursion_level})",
+        fontsize=14,
+        fontweight="bold",
+    )
 
     x1, y1 = -0.5, 0
     x2, y2 = 0.5, 0
@@ -80,4 +83,3 @@ if __name__ == "__main__":
         print("Невірне значення. Використано значення за замовчуванням: 5")
 
     create_pythagoras_tree(level)
-

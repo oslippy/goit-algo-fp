@@ -64,7 +64,7 @@ def analytical_probabilities():
         9: (4 / 36) * 100,
         10: (3 / 36) * 100,
         11: (2 / 36) * 100,
-        12: (1 / 36) * 100
+        12: (1 / 36) * 100,
     }
     return analytical
 
@@ -78,7 +78,9 @@ def print_probability_table(monte_carlo_probs, analytical_probs):
         analytical_probs: Analytical probabilities
     """
     print("\n" + "=" * 70)
-    print(f"{'Сума':<8} {'Монте-Карло':<15} {'Аналітична':<15} {'Різниця':<15} {'Відхилення':<10}")
+    print(
+        f"{'Сума':<8} {'Монте-Карло':<15} {'Аналітична':<15} {'Різниця':<15} {'Відхилення':<10}"
+    )
     print("=" * 70)
 
     for sum_value in range(2, 13):
@@ -87,8 +89,10 @@ def print_probability_table(monte_carlo_probs, analytical_probs):
         diff = mc_prob - an_prob
         deviation = abs(diff / an_prob * 100) if an_prob > 0 else 0
 
-        print(f"{sum_value:<8} {mc_prob:>6.2f}%       {an_prob:>6.2f}%       "
-              f"{diff:>+7.2f}%       {deviation:>6.2f}%")
+        print(
+            f"{sum_value:<8} {mc_prob:>6.2f}%       {an_prob:>6.2f}%       "
+            f"{diff:>+7.2f}%       {deviation:>6.2f}%"
+        )
 
     print("=" * 70)
 
@@ -110,18 +114,34 @@ def plot_probabilities(monte_carlo_probs, analytical_probs, num_rolls):
     x = range(len(sums))
     width = 0.35
 
-    plt.bar([i - width/2 for i in x], mc_values, width, label='Монте-Карло',
-            color='skyblue', alpha=0.8)
-    plt.bar([i + width/2 for i in x], an_values, width, label='Аналітична',
-            color='coral', alpha=0.8)
+    plt.bar(
+        [i - width / 2 for i in x],
+        mc_values,
+        width,
+        label="Монте-Карло",
+        color="skyblue",
+        alpha=0.8,
+    )
+    plt.bar(
+        [i + width / 2 for i in x],
+        an_values,
+        width,
+        label="Аналітична",
+        color="coral",
+        alpha=0.8,
+    )
 
-    plt.xlabel('Сума на кубиках', fontsize=12)
-    plt.ylabel('Ймовірність (%)', fontsize=12)
-    plt.title(f'Порівняння ймовірностей сум при киданні двох кубиків\n'
-              f'(Кількість симуляцій: {num_rolls:,})', fontsize=14, fontweight='bold')
+    plt.xlabel("Сума на кубиках", fontsize=12)
+    plt.ylabel("Ймовірність (%)", fontsize=12)
+    plt.title(
+        f"Порівняння ймовірностей сум при киданні двох кубиків\n"
+        f"(Кількість симуляцій: {num_rolls:,})",
+        fontsize=14,
+        fontweight="bold",
+    )
     plt.xticks(x, sums)
     plt.legend(fontsize=11)
-    plt.grid(axis='y', alpha=0.3)
+    plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
     plt.show()
 
@@ -156,4 +176,3 @@ if __name__ == "__main__":
 
     avg_deviation = total_deviation / 11
     print(f"  Середнє відхилення від аналітичних значень: {avg_deviation:.2f}%")
-

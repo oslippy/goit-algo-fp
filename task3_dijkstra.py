@@ -37,7 +37,7 @@ def dijkstra_with_heap(graph, start):
         dict: Dictionary of shortest distances from start to all vertices
         dict: Dictionary of predecessors for path reconstruction
     """
-    distances = {vertex: float('infinity') for vertex in graph.graph}
+    distances = {vertex: float("infinity") for vertex in graph.graph}
     distances[start] = 0
 
     previous = {vertex: None for vertex in graph.graph}
@@ -101,17 +101,17 @@ if __name__ == "__main__":
 
     graph = Graph()
 
-    graph.add_edge('A', 'B', 4)
-    graph.add_edge('A', 'C', 2)
-    graph.add_edge('B', 'C', 1)
-    graph.add_edge('B', 'D', 5)
-    graph.add_edge('C', 'D', 8)
-    graph.add_edge('C', 'E', 10)
-    graph.add_edge('D', 'E', 2)
-    graph.add_edge('D', 'F', 6)
-    graph.add_edge('E', 'F', 3)
+    graph.add_edge("A", "B", 4)
+    graph.add_edge("A", "C", 2)
+    graph.add_edge("B", "C", 1)
+    graph.add_edge("B", "D", 5)
+    graph.add_edge("C", "D", 8)
+    graph.add_edge("C", "E", 10)
+    graph.add_edge("D", "E", 2)
+    graph.add_edge("D", "F", 6)
+    graph.add_edge("E", "F", 3)
 
-    start_vertex = 'A'
+    start_vertex = "A"
 
     print(f"Початкова вершина: {start_vertex}\n")
 
@@ -120,11 +120,12 @@ if __name__ == "__main__":
     print("Найкоротші відстані від вершини", start_vertex, "до всіх інших вершин:")
     print("-" * 50)
     for vertex in sorted(distances.keys()):
-        if distances[vertex] != float('infinity'):
+        if distances[vertex] != float("infinity"):
             path = get_path(previous, start_vertex, vertex)
-            print(f"  {start_vertex} -> {vertex}: {distances[vertex]:.1f} (шлях: {' -> '.join(path)})")
+            print(
+                f"  {start_vertex} -> {vertex}: {distances[vertex]:.1f} (шлях: {' -> '.join(path)})"
+            )
         else:
             print(f"  {start_vertex} -> {vertex}: недосяжна")
 
     print("\n" + "=" * 50)
-
