@@ -3,19 +3,19 @@ import matplotlib.pyplot as plt
 from collections import Counter
 
 
-def simulate_dice_rolls(num_rolls):
+def simulate_dice_rolls(rolls_count: int) -> tuple[Counter, list[int]]:
     """
     Simulates rolling two dice and calculates sums.
 
     Args:
-        num_rolls: Number of rolls
+        rolls_count: Number of rolls
 
     Returns:
         dict: Dictionary of sums and their counts
     """
     sums = []
 
-    for _ in range(num_rolls):
+    for _ in range(rolls_count):
         die1 = random.randint(1, 6)
         die2 = random.randint(1, 6)
         total = die1 + die2
@@ -26,13 +26,13 @@ def simulate_dice_rolls(num_rolls):
     return sum_counts, sums
 
 
-def calculate_probabilities(sum_counts, num_rolls):
+def calculate_probabilities(sum_counts: Counter, rolls_count: int) -> dict[int, float]:
     """
     Calculates probabilities for each sum.
 
     Args:
         sum_counts: Dictionary of sums and their counts
-        num_rolls: Total number of rolls
+        rolls_count: Total number of rolls
 
     Returns:
         dict: Dictionary of sums and their probabilities (in percentages)
@@ -40,13 +40,13 @@ def calculate_probabilities(sum_counts, num_rolls):
     probabilities = {}
     for sum_value in range(2, 13):
         count = sum_counts.get(sum_value, 0)
-        probability = (count / num_rolls) * 100
+        probability = (count / rolls_count) * 100
         probabilities[sum_value] = probability
 
     return probabilities
 
 
-def analytical_probabilities():
+def analytical_probabilities() -> dict[int, float]:
     """
     Returns analytical probabilities of sums when rolling two dice.
 
@@ -69,13 +69,15 @@ def analytical_probabilities():
     return analytical
 
 
-def print_probability_table(monte_carlo_probs, analytical_probs):
+def print_probability_table(
+    mc_probs: dict[int, float], an_probs: dict[int, float]
+) -> None:
     """
     Prints a probability table.
 
     Args:
-        monte_carlo_probs: Probabilities from Monte Carlo method
-        analytical_probs: Analytical probabilities
+        mc_probs: Probabilities from Monte Carlo method
+        an_probs: Analytical probabilities
     """
     print("\n" + "=" * 70)
     print(
@@ -84,8 +86,8 @@ def print_probability_table(monte_carlo_probs, analytical_probs):
     print("=" * 70)
 
     for sum_value in range(2, 13):
-        mc_prob = monte_carlo_probs.get(sum_value, 0)
-        an_prob = analytical_probs[sum_value]
+        mc_prob = mc_probs.get(sum_value, 0)
+        an_prob = an_probs[sum_value]
         diff = mc_prob - an_prob
         deviation = abs(diff / an_prob * 100) if an_prob > 0 else 0
 
@@ -97,18 +99,20 @@ def print_probability_table(monte_carlo_probs, analytical_probs):
     print("=" * 70)
 
 
-def plot_probabilities(monte_carlo_probs, analytical_probs, num_rolls):
+def plot_probabilities(
+    mc_probs: dict[int, float], an_probs: dict[int, float], rolls_count: int
+) -> None:
     """
     Creates a comparison plot of probabilities.
 
     Args:
-        monte_carlo_probs: Probabilities from Monte Carlo method
-        analytical_probs: Analytical probabilities
-        num_rolls: Number of rolls
+        mc_probs: Probabilities from Monte Carlo method
+        an_probs: Analytical probabilities
+        rolls_count: Number of rolls
     """
     sums = list(range(2, 13))
-    mc_values = [monte_carlo_probs.get(s, 0) for s in sums]
-    an_values = [analytical_probs[s] for s in sums]
+    mc_values = [mc_probs.get(s, 0) for s in sums]
+    an_values = [an_probs[s] for s in sums]
 
     plt.figure(figsize=(12, 6))
     x = range(len(sums))
@@ -135,7 +139,7 @@ def plot_probabilities(monte_carlo_probs, analytical_probs, num_rolls):
     plt.ylabel("Ймовірність (%)", fontsize=12)
     plt.title(
         f"Порівняння ймовірностей сум при киданні двох кубиків\n"
-        f"(Кількість симуляцій: {num_rolls:,})",
+        f"(Кількість симуляцій: {rolls_count:,})",
         fontsize=14,
         fontweight="bold",
     )

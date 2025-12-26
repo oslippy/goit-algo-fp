@@ -1,3 +1,5 @@
+from typing import Any
+
 import uuid
 import networkx as nx
 import matplotlib.pyplot as plt
@@ -7,32 +9,41 @@ from collections import deque
 class Node:
     """Binary tree node"""
 
-    def __init__(self, key, color="skyblue"):
-        self.left = None
-        self.right = None
+    def __init__(self, key: Any, color: str = "skyblue") -> None:
+        self.left: "Node" | None = None
+        self.right: "Node" | None = None
         self.val = key
         self.color = color
         self.id = str(uuid.uuid4())
 
 
-def add_edges(graph, node, pos, x=0, y=0, layer=1):
+def add_edges(
+    graph: nx.DiGraph,
+    current_node: Node | None,
+    pos: dict[str, tuple[float, float]],
+    x: float = 0,
+    y: float = 0,
+    layer: int = 1,
+) -> nx.DiGraph:
     """Adds edges and nodes to the graph for visualization"""
-    if node is not None:
-        graph.add_node(node.id, color=node.color, label=node.val)
-        if node.left:
-            graph.add_edge(node.id, node.left.id)
+    if current_node is not None:
+        graph.add_node(
+            current_node.id, color=current_node.color, label=current_node.val
+        )
+        if current_node.left:
+            graph.add_edge(current_node.id, current_node.left.id)
             l = x - 1 / 2**layer
-            pos[node.left.id] = (l, y - 1)
-            add_edges(graph, node.left, pos, x=l, y=y - 1, layer=layer + 1)
-        if node.right:
-            graph.add_edge(node.id, node.right.id)
+            pos[current_node.left.id] = (l, y - 1)
+            add_edges(graph, current_node.left, pos, x=l, y=y - 1, layer=layer + 1)
+        if current_node.right:
+            graph.add_edge(current_node.id, current_node.right.id)
             r = x + 1 / 2**layer
-            pos[node.right.id] = (r, y - 1)
-            add_edges(graph, node.right, pos, x=r, y=y - 1, layer=layer + 1)
+            pos[current_node.right.id] = (r, y - 1)
+            add_edges(graph, current_node.right, pos, x=r, y=y - 1, layer=layer + 1)
     return graph
 
 
-def generate_color(step, total_steps):
+def generate_color(step: int, total_steps: int) -> str:
     """
     Generates a color from dark to light based on traversal order.
 
@@ -58,21 +69,21 @@ def generate_color(step, total_steps):
     return f"#{r:02X}{g:02X}{b:02X}"
 
 
-def dfs_iterative(root):
+def dfs_iterative(tree_root: Node | None) -> list[Node]:
     """
     Depth-first search (DFS) traversal using a stack (without recursion).
 
     Args:
-        root: Root of the tree
+        tree_root: Root of the tree
 
     Returns:
         list: List of nodes in traversal order
     """
-    if not root:
+    if not tree_root:
         return []
 
     visited = []
-    stack = [root]
+    stack = [tree_root]
 
     while stack:
         node = stack.pop()
@@ -86,21 +97,21 @@ def dfs_iterative(root):
     return visited
 
 
-def bfs_iterative(root):
+def bfs_iterative(tree_root: Node | None) -> list[Node]:
     """
     Breadth-first search (BFS) traversal using a queue (without recursion).
 
     Args:
-        root: Root of the tree
+        tree_root: Root of the tree
 
     Returns:
         list: List of nodes in traversal order
     """
-    if not root:
+    if not tree_root:
         return []
 
     visited = []
-    queue = deque([root])
+    queue = deque([tree_root])
 
     while queue:
         node = queue.popleft()
@@ -114,39 +125,39 @@ def bfs_iterative(root):
     return visited
 
 
-def visualize_traversal(root, traversal_type="dfs"):
+def visualize_traversal(tree_root: Node | None, traversal_type: str = "dfs") -> None:
     """
     Visualizes tree traversal with color coding.
 
     Args:
-        root: Root of the tree
+        tree_root: Root of the tree
         traversal_type: Type of traversal ('dfs' or 'bfs')
     """
-    if not root:
+    if not tree_root:
         print("Дерево порожнє!")
         return
 
     if traversal_type.lower() == "dfs":
-        visited_nodes = dfs_iterative(root)
+        visited_nodes = dfs_iterative(tree_root)
         title = "Обхід дерева в глибину (DFS)"
     else:
-        visited_nodes = bfs_iterative(root)
+        visited_nodes = bfs_iterative(tree_root)
         title = "Обхід дерева в ширину (BFS)"
 
     total_steps = len(visited_nodes)
-    for step, node in enumerate(visited_nodes):
-        node.color = generate_color(step, total_steps)
+    for step, current_node in enumerate(visited_nodes):
+        current_node.color = generate_color(step, total_steps)
 
     tree = nx.DiGraph()
-    pos = {root.id: (0, 0)}
-    tree = add_edges(tree, root, pos)
+    pos = {tree_root.id: (0, 0)}
+    tree = add_edges(tree, tree_root, pos)
 
-    for node in visited_nodes:
-        if node.id in tree.nodes():
-            tree.nodes[node.id]["color"] = node.color
+    for current_node in visited_nodes:
+        if current_node.id in tree.nodes():
+            tree.nodes[current_node.id]["color"] = current_node.color
 
-    colors = [tree.nodes[node]["color"] for node in tree.nodes()]
-    labels = {node: tree.nodes[node]["label"] for node in tree.nodes()}
+    colors = [tree.nodes[node_id]["color"] for node_id in tree.nodes()]
+    labels = {node_id: tree.nodes[node_id]["label"] for node_id in tree.nodes()}
 
     plt.figure(figsize=(14, 8))
     nx.draw(
@@ -166,7 +177,7 @@ def visualize_traversal(root, traversal_type="dfs"):
     plt.show()
 
     print(f"\nПорядок обходу ({traversal_type.upper()}):")
-    print(" -> ".join([str(node.val) for node in visited_nodes]))
+    print(" -> ".join([str(current_node.val) for current_node in visited_nodes]))
 
 
 if __name__ == "__main__":

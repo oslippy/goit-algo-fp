@@ -1,8 +1,15 @@
+from typing import TYPE_CHECKING
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
 
-def draw_pythagoras_tree(ax, x1, y1, x2, y2, depth, max_depth):
+
+def draw_pythagoras_tree(
+    ax: "Axes", x1: float, y1: float, x2: float, y2: float, depth: int, max_depth: int
+) -> None:
     """
     Recursive function for drawing Pythagoras tree.
 
@@ -43,7 +50,7 @@ def draw_pythagoras_tree(ax, x1, y1, x2, y2, depth, max_depth):
     draw_pythagoras_tree(ax, x5, y5, x3, y3, depth + 1, max_depth)
 
 
-def create_pythagoras_tree(recursion_level=5):
+def create_pythagoras_tree(recursion_level: int = 5) -> None:
     """
     Creates and visualizes the Pythagoras tree fractal.
 

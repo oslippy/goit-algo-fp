@@ -1,4 +1,4 @@
-items = {
+items: dict[str, dict[str, int]] = {
     "pizza": {"cost": 50, "calories": 300},
     "hamburger": {"cost": 40, "calories": 250},
     "hot-dog": {"cost": 30, "calories": 200},
@@ -8,19 +8,21 @@ items = {
 }
 
 
-def greedy_algorithm(items, budget):
+def greedy_algorithm(
+    food_items: dict[str, dict[str, int]], budget_limit: int
+) -> tuple[list[str], int, int]:
     """
     Greedy algorithm for selecting food items maximizing calories-to-cost ratio.
 
     Args:
-        items: Dictionary of food items with cost and calories
-        budget: Budget (maximum cost)
+        food_items: Dictionary of food items with cost and calories
+        budget_limit: Budget (maximum cost)
 
     Returns:
         tuple: (list of selected items, total calories, total cost)
     """
     items_with_ratio = []
-    for name, info in items.items():
+    for name, info in food_items.items():
         ratio = info["calories"] / info["cost"]
         items_with_ratio.append((name, info["cost"], info["calories"], ratio))
 
@@ -31,7 +33,7 @@ def greedy_algorithm(items, budget):
     total_calories = 0
 
     for name, cost, calories, _ in items_with_ratio:
-        if total_cost + cost <= budget:
+        if total_cost + cost <= budget_limit:
             selected_items.append(name)
             total_cost += cost
             total_calories += calories
@@ -39,34 +41,36 @@ def greedy_algorithm(items, budget):
     return selected_items, total_calories, total_cost
 
 
-def dynamic_programming(items, budget):
+def dynamic_programming(
+    food_items: dict[str, dict[str, int]], budget_limit: int
+) -> tuple[list[str], int, int]:
     """
     Dynamic programming algorithm for optimal food selection.
 
     Args:
-        items: Dictionary of food items with cost and calories
-        budget: Budget (maximum cost)
+        food_items: Dictionary of food items with cost and calories
+        budget_limit: Budget (maximum cost)
 
     Returns:
         tuple: (list of selected items, total calories, total cost)
     """
     items_list = [
-        (name, info["cost"], info["calories"]) for name, info in items.items()
+        (name, info["cost"], info["calories"]) for name, info in food_items.items()
     ]
     n = len(items_list)
 
-    dp = [[0 for _ in range(budget + 1)] for _ in range(n + 1)]
+    dp = [[0 for _ in range(budget_limit + 1)] for _ in range(n + 1)]
 
     for i in range(1, n + 1):
         name, cost, calories = items_list[i - 1]
-        for w in range(budget + 1):
+        for w in range(budget_limit + 1):
             dp[i][w] = dp[i - 1][w]
 
             if w >= cost:
                 dp[i][w] = max(dp[i][w], dp[i - 1][w - cost] + calories)
 
     selected_items = []
-    w = budget
+    w = budget_limit
     for i in range(n, 0, -1):
         if dp[i][w] != dp[i - 1][w]:
             name, cost, calories = items_list[i - 1]
@@ -75,8 +79,8 @@ def dynamic_programming(items, budget):
 
     selected_items.reverse()
 
-    total_cost = sum(items[item]["cost"] for item in selected_items)
-    total_calories = sum(items[item]["calories"] for item in selected_items)
+    total_cost = sum(food_items[item]["cost"] for item in selected_items)
+    total_calories = sum(food_items[item]["calories"] for item in selected_items)
 
     return selected_items, total_calories, total_cost
 

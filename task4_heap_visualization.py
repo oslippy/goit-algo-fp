@@ -1,3 +1,5 @@
+from typing import Any
+
 import uuid
 import networkx as nx
 import matplotlib.pyplot as plt
@@ -6,41 +8,50 @@ import matplotlib.pyplot as plt
 class Node:
     """Binary tree node"""
 
-    def __init__(self, key, color="skyblue"):
-        self.left = None
-        self.right = None
+    def __init__(self, key: Any, color: str = "skyblue") -> None:
+        self.left: "Node" | None = None
+        self.right: "Node" | None = None
         self.val = key
         self.color = color
         self.id = str(uuid.uuid4())
 
 
-def add_edges(graph, node, pos, x=0, y=0, layer=1):
+def add_edges(
+    graph: nx.DiGraph,
+    current_node: Node | None,
+    pos: dict[str, tuple[float, float]],
+    x: float = 0,
+    y: float = 0,
+    layer: int = 1,
+) -> nx.DiGraph:
     """
     Recursive function for adding edges and nodes to the graph.
 
     Args:
         graph: NetworkX graph object
-        node: Current node
+        current_node: Current node
         pos: Dictionary of node positions
         x, y: Current coordinates
         layer: Current tree level
     """
-    if node is not None:
-        graph.add_node(node.id, color=node.color, label=node.val)
-        if node.left:
-            graph.add_edge(node.id, node.left.id)
+    if current_node is not None:
+        graph.add_node(
+            current_node.id, color=current_node.color, label=current_node.val
+        )
+        if current_node.left:
+            graph.add_edge(current_node.id, current_node.left.id)
             l = x - 1 / 2**layer
-            pos[node.left.id] = (l, y - 1)
-            add_edges(graph, node.left, pos, x=l, y=y - 1, layer=layer + 1)
-        if node.right:
-            graph.add_edge(node.id, node.right.id)
+            pos[current_node.left.id] = (l, y - 1)
+            add_edges(graph, current_node.left, pos, x=l, y=y - 1, layer=layer + 1)
+        if current_node.right:
+            graph.add_edge(current_node.id, current_node.right.id)
             r = x + 1 / 2**layer
-            pos[node.right.id] = (r, y - 1)
-            add_edges(graph, node.right, pos, x=r, y=y - 1, layer=layer + 1)
+            pos[current_node.right.id] = (r, y - 1)
+            add_edges(graph, current_node.right, pos, x=r, y=y - 1, layer=layer + 1)
     return graph
 
 
-def draw_tree(tree_root):
+def draw_tree(tree_root: Node) -> None:
     """
     Visualizes a binary tree.
 
@@ -51,8 +62,10 @@ def draw_tree(tree_root):
     pos = {tree_root.id: (0, 0)}
     tree = add_edges(tree, tree_root, pos)
 
-    colors = [node[1]["color"] for node in tree.nodes(data=True)]
-    labels = {node[0]: node[1]["label"] for node in tree.nodes(data=True)}
+    colors = [node_data[1]["color"] for node_data in tree.nodes(data=True)]
+    labels = {
+        node_data[0]: node_data[1]["label"] for node_data in tree.nodes(data=True)
+    }
 
     plt.figure(figsize=(12, 8))
     nx.draw(
@@ -70,7 +83,7 @@ def draw_tree(tree_root):
     plt.show()
 
 
-def build_heap_tree(heap_array):
+def build_heap_tree(heap_array: list[Any]) -> Node | None:
     """
     Builds a binary tree from a heap array.
 
@@ -97,7 +110,7 @@ def build_heap_tree(heap_array):
     return nodes[0] if nodes else None
 
 
-def visualize_heap(heap_array):
+def visualize_heap(heap_array: list[Any]) -> None:
     """
     Visualizes a binary heap from an array.
 

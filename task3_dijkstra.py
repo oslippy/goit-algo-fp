@@ -1,3 +1,5 @@
+from typing import Any
+
 import heapq
 from collections import defaultdict
 
@@ -5,10 +7,10 @@ from collections import defaultdict
 class Graph:
     """Class for representing a weighted graph"""
 
-    def __init__(self):
-        self.graph = defaultdict(dict)
+    def __init__(self) -> None:
+        self.graph: dict[Any, dict[Any, float]] = defaultdict(dict)
 
-    def add_edge(self, u, v, weight):
+    def add_edge(self, u: Any, v: Any, weight: float) -> None:
         """
         Adds an edge between vertices u and v with weight.
 
@@ -20,27 +22,29 @@ class Graph:
         self.graph[u][v] = weight
         self.graph[v][u] = weight
 
-    def get_neighbors(self, vertex):
+    def get_neighbors(self, vertex: Any) -> Any:
         """Returns neighbors of the vertex with their weights"""
         return self.graph[vertex].items()
 
 
-def dijkstra_with_heap(graph, start):
+def dijkstra_with_heap(
+    graph_obj: Graph, start: Any
+) -> tuple[dict[Any, float], dict[Any, Any]]:
     """
     Dijkstra's algorithm for finding shortest paths using a binary heap.
 
     Args:
-        graph: Graph object
+        graph_obj: Graph object
         start: Starting vertex
 
     Returns:
         dict: Dictionary of shortest distances from start to all vertices
         dict: Dictionary of predecessors for path reconstruction
     """
-    distances = {vertex: float("infinity") for vertex in graph.graph}
+    distances = {vertex: float("infinity") for vertex in graph_obj.graph}
     distances[start] = 0
 
-    previous = {vertex: None for vertex in graph.graph}
+    previous = {vertex: None for vertex in graph_obj.graph}
 
     priority_queue = [(0, start)]
     heapq.heapify(priority_queue)
@@ -55,7 +59,7 @@ def dijkstra_with_heap(graph, start):
 
         visited.add(current_vertex)
 
-        for neighbor, weight in graph.get_neighbors(current_vertex):
+        for neighbor, weight in graph_obj.get_neighbors(current_vertex):
             if neighbor in visited:
                 continue
 
@@ -69,12 +73,12 @@ def dijkstra_with_heap(graph, start):
     return distances, previous
 
 
-def get_path(previous, start, end):
+def get_path(predecessors_dict: dict[Any, Any], start: Any, end: Any) -> list[Any]:
     """
     Reconstructs the path from start to end using the predecessors dictionary.
 
     Args:
-        previous: Dictionary of predecessors
+        predecessors_dict: Dictionary of predecessors
         start: Starting vertex
         end: Ending vertex
 
@@ -86,7 +90,7 @@ def get_path(previous, start, end):
 
     while current is not None:
         path.append(current)
-        current = previous[current]
+        current = predecessors_dict[current]
 
     path.reverse()
 
@@ -115,17 +119,17 @@ if __name__ == "__main__":
 
     print(f"Початкова вершина: {start_vertex}\n")
 
-    distances, previous = dijkstra_with_heap(graph, start_vertex)
+    shortest_distances, predecessors = dijkstra_with_heap(graph, start_vertex)
 
     print("Найкоротші відстані від вершини", start_vertex, "до всіх інших вершин:")
     print("-" * 50)
-    for vertex in sorted(distances.keys()):
-        if distances[vertex] != float("infinity"):
-            path = get_path(previous, start_vertex, vertex)
+    for target_vertex in sorted(shortest_distances.keys()):
+        if shortest_distances[target_vertex] != float("infinity"):
+            path = get_path(predecessors, start_vertex, target_vertex)
             print(
-                f"  {start_vertex} -> {vertex}: {distances[vertex]:.1f} (шлях: {' -> '.join(path)})"
+                f"  {start_vertex} -> {target_vertex}: {shortest_distances[target_vertex]:.1f} (шлях: {' -> '.join(path)})"
             )
         else:
-            print(f"  {start_vertex} -> {vertex}: недосяжна")
+            print(f"  {start_vertex} -> {target_vertex}: недосяжна")
 
     print("\n" + "=" * 50)

@@ -1,18 +1,21 @@
+from typing import Any
+
+
 class Node:
     """Node of a singly linked list"""
 
-    def __init__(self, data):
+    def __init__(self, data: Any) -> None:
         self.data = data
-        self.next = None
+        self.next: "Node" | None = None
 
 
 class LinkedList:
     """Singly linked list"""
 
-    def __init__(self):
-        self.head = None
+    def __init__(self) -> None:
+        self.head: Node | None = None
 
-    def append(self, data):
+    def append(self, data: Any) -> None:
         """Appends an element to the end of the list"""
         new_node = Node(data)
         if not self.head:
@@ -23,7 +26,7 @@ class LinkedList:
             last = last.next
         last.next = new_node
 
-    def display(self):
+    def display(self) -> list[Any]:
         """Displays the list"""
         elements = []
         current = self.head
@@ -32,12 +35,12 @@ class LinkedList:
             current = current.next
         return elements
 
-    def to_list(self):
+    def to_list(self) -> list[Any]:
         """Converts the list to a Python list"""
         return self.display()
 
 
-def reverse_linked_list(head):
+def reverse_linked_list(head: Node | None) -> Node | None:
     """
     Reverses a singly linked list by changing links between nodes.
 
@@ -59,7 +62,7 @@ def reverse_linked_list(head):
     return prev
 
 
-def insertion_sort_linked_list(head):
+def insertion_sort_linked_list(head: Node | None) -> Node | None:
     """
     Sorts a singly linked list using insertion sort.
 
@@ -93,7 +96,7 @@ def insertion_sort_linked_list(head):
     return dummy.next
 
 
-def merge_sorted_lists(list1_head, list2_head):
+def merge_sorted_lists(list1_head: Node | None, list2_head: Node | None) -> Node | None:
     """
     Merges two sorted singly linked lists into one sorted list.
 
@@ -124,19 +127,21 @@ def merge_sorted_lists(list1_head, list2_head):
     return dummy.next
 
 
-def reverse_linked_list_wrapper(linked_list):
+def reverse_linked_list_wrapper(linked_list: LinkedList) -> LinkedList:
     """Wrapper for reversing a LinkedList"""
     linked_list.head = reverse_linked_list(linked_list.head)
     return linked_list
 
 
-def sort_linked_list_wrapper(linked_list):
+def sort_linked_list_wrapper(linked_list: LinkedList) -> LinkedList:
     """Wrapper for sorting a LinkedList"""
     linked_list.head = insertion_sort_linked_list(linked_list.head)
     return linked_list
 
 
-def merge_linked_lists_wrapper(first_list, second_list):
+def merge_linked_lists_wrapper(
+    first_list: LinkedList, second_list: LinkedList
+) -> LinkedList:
     """Wrapper for merging two LinkedLists"""
     merged_list = LinkedList()
     merged_list.head = merge_sorted_lists(first_list.head, second_list.head)
