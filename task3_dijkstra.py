@@ -101,8 +101,6 @@ def get_path(predecessors_dict: dict[Any, Any], start: Any, end: Any) -> list[An
 
 
 if __name__ == "__main__":
-    print("=== Завдання 3: Алгоритм Дейкстри з бінарною купою ===\n")
-
     graph = Graph()
 
     graph.add_edge("A", "B", 4)
@@ -122,7 +120,6 @@ if __name__ == "__main__":
     shortest_distances, predecessors = dijkstra_with_heap(graph, start_vertex)
 
     print("Найкоротші відстані від вершини", start_vertex, "до всіх інших вершин:")
-    print("-" * 50)
     for target_vertex in sorted(shortest_distances.keys()):
         if shortest_distances[target_vertex] != float("infinity"):
             path = get_path(predecessors, start_vertex, target_vertex)
@@ -131,5 +128,3 @@ if __name__ == "__main__":
             )
         else:
             print(f"  {start_vertex} -> {target_vertex}: недосяжна")
-
-    print("\n" + "=" * 50)

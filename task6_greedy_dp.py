@@ -22,9 +22,9 @@ def greedy_algorithm(
         tuple: (list of selected items, total calories, total cost)
     """
     items_with_ratio = []
-    for name, info in food_items.items():
-        ratio = info["calories"] / info["cost"]
-        items_with_ratio.append((name, info["cost"], info["calories"], ratio))
+    for item_name, item_info in food_items.items():
+        item_ratio = item_info["calories"] / item_info["cost"]
+        items_with_ratio.append((item_name, item_info["cost"], item_info["calories"], item_ratio))
 
     items_with_ratio.sort(key=lambda x: x[3], reverse=True)
 
@@ -32,9 +32,9 @@ def greedy_algorithm(
     total_cost = 0
     total_calories = 0
 
-    for name, cost, calories, _ in items_with_ratio:
+    for item_name, cost, calories, _ in items_with_ratio:
         if total_cost + cost <= budget_limit:
-            selected_items.append(name)
+            selected_items.append(item_name)
             total_cost += cost
             total_calories += calories
 
@@ -55,14 +55,14 @@ def dynamic_programming(
         tuple: (list of selected items, total calories, total cost)
     """
     items_list = [
-        (name, info["cost"], info["calories"]) for name, info in food_items.items()
+        (item_name, item_info["cost"], item_info["calories"]) for item_name, item_info in food_items.items()
     ]
     n = len(items_list)
 
     dp = [[0 for _ in range(budget_limit + 1)] for _ in range(n + 1)]
 
     for i in range(1, n + 1):
-        name, cost, calories = items_list[i - 1]
+        item_name, cost, calories = items_list[i - 1]
         for w in range(budget_limit + 1):
             dp[i][w] = dp[i - 1][w]
 
@@ -73,8 +73,8 @@ def dynamic_programming(
     w = budget_limit
     for i in range(n, 0, -1):
         if dp[i][w] != dp[i - 1][w]:
-            name, cost, calories = items_list[i - 1]
-            selected_items.append(name)
+            item_name, cost, calories = items_list[i - 1]
+            selected_items.append(item_name)
             w -= cost
 
     selected_items.reverse()
@@ -86,16 +86,14 @@ def dynamic_programming(
 
 
 if __name__ == "__main__":
-    print("=== Завдання 6: Жадібні алгоритми та динамічне програмування ===\n")
-
     print("Доступні страви:")
     print("-" * 50)
-    for name, info in items.items():
-        ratio = info["calories"] / info["cost"]
+    for item_name, item_info in items.items():
+        item_ratio = item_info["calories"] / item_info["cost"]
         print(
-            f"  {name:12} - Вартість: {info['cost']:3}, "
-            f"Калорії: {info['calories']:3}, "
-            f"Співвідношення: {ratio:.2f}"
+            f"  {item_name:12} - Вартість: {item_info['cost']:3}, "
+            f"Калорії: {item_info['calories']:3}, "
+            f"Співвідношення: {item_ratio:.2f}"
         )
 
     print("\n" + "=" * 50)
@@ -126,5 +124,3 @@ if __name__ == "__main__":
             f"({'+' if dp_calories >= greedy_calories else ''}"
             f"{(dp_calories - greedy_calories) / greedy_calories * 100:.1f}%)"
         )
-
-    print("\n" + "=" * 50)

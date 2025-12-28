@@ -43,9 +43,6 @@ def draw_pythagoras_tree(
     x5 = x4 + 0.5 * (dx - dy)
     y5 = y4 + 0.5 * (dx + dy)
 
-    x6 = x4 + 0.5 * (dx + dy)
-    y6 = y4 + 0.5 * (dy - dx)
-
     draw_pythagoras_tree(ax, x4, y4, x5, y5, depth + 1, max_depth)
     draw_pythagoras_tree(ax, x5, y5, x3, y3, depth + 1, max_depth)
 
@@ -78,8 +75,6 @@ def create_pythagoras_tree(recursion_level: int = 5) -> None:
 
 
 if __name__ == "__main__":
-    print("=== Завдання 2: Дерево Піфагора ===\n")
-
     try:
         level = int(input("Введіть рівень рекурсії (рекомендовано 5-7): ") or "5")
         if level < 0:

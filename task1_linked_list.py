@@ -149,8 +149,6 @@ def merge_linked_lists_wrapper(
 
 
 if __name__ == "__main__":
-    print("=== Завдання 1: Однозв'язний список ===\n")
-
     print("1. Тест реверсування списку:")
     test_list = LinkedList()
     for i in [1, 2, 3, 4, 5]:

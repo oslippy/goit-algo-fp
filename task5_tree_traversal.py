@@ -181,8 +181,6 @@ def visualize_traversal(tree_root: Node | None, traversal_type: str = "dfs") -> 
 
 
 if __name__ == "__main__":
-    print("=== Завдання 5: Візуалізація обходу бінарного дерева ===\n")
-
     root = Node(0)
     root.left = Node(4)
     root.left.left = Node(5)
@@ -190,15 +188,7 @@ if __name__ == "__main__":
     root.right = Node(1)
     root.right.left = Node(3)
 
-    print("Структура дерева:")
-    print("        0")
-    print("       / \\")
-    print("      4   1")
-    print("     / \\ /")
-    print("    5 10 3")
-    print("\n" + "=" * 50)
-
-    print("\n1. Обхід в глибину (DFS):")
+    print("1. Обхід в глибину (DFS):")
     visualize_traversal(root, "dfs")
 
     print("\n2. Обхід в ширину (BFS):")

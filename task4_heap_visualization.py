@@ -126,8 +126,6 @@ def visualize_heap(heap_array: list[Any]) -> None:
 
 
 if __name__ == "__main__":
-    print("=== Завдання 4: Візуалізація бінарної купи ===\n")
-
     print("Приклад 1: Мінімальна купа [1, 3, 2, 7, 5, 4, 6]")
     min_heap_array = [1, 3, 2, 7, 5, 4, 6]
     visualize_heap(min_heap_array)

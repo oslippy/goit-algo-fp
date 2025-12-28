@@ -92,8 +92,8 @@ def print_probability_table(
         deviation = abs(diff / an_prob * 100) if an_prob > 0 else 0
 
         print(
-            f"{sum_value:<8} {mc_prob:>6.2f}%       {an_prob:>6.2f}%       "
-            f"{diff:>+7.2f}%       {deviation:>6.2f}%"
+            f"{sum_value:<8} {mc_prob:>6.2f}%\t\t{an_prob:>6.2f}%\t\t\t"
+            f"{diff:>+7.2f}%\t\t{deviation:>6.2f}%"
         )
 
     print("=" * 70)
@@ -151,15 +151,13 @@ def plot_probabilities(
 
 
 if __name__ == "__main__":
-    print("=== Завдання 7: Метод Монте-Карло для кидків кубиків ===\n")
-
     num_rolls = 100000
 
     print(f"Виконуємо симуляцію {num_rolls:,} кидків двох кубиків...")
 
-    sum_counts, all_sums = simulate_dice_rolls(num_rolls)
+    dice_sum_counts, all_sums = simulate_dice_rolls(num_rolls)
 
-    monte_carlo_probs = calculate_probabilities(sum_counts, num_rolls)
+    monte_carlo_probs = calculate_probabilities(dice_sum_counts, num_rolls)
     analytical_probs = analytical_probabilities()
 
     print_probability_table(monte_carlo_probs, analytical_probs)
@@ -172,11 +170,11 @@ if __name__ == "__main__":
     print(f"  Очікувана середня сума (аналітично): 7.00")
 
     total_deviation = 0
-    for sum_value in range(2, 13):
-        mc_prob = monte_carlo_probs.get(sum_value, 0)
-        an_prob = analytical_probs[sum_value]
-        deviation = abs(mc_prob - an_prob) / an_prob * 100 if an_prob > 0 else 0
-        total_deviation += deviation
+    for dice_sum in range(2, 13):
+        mc_prob_value = monte_carlo_probs.get(dice_sum, 0)
+        an_prob_value = analytical_probs[dice_sum]
+        prob_deviation = abs(mc_prob_value - an_prob_value) / an_prob_value * 100 if an_prob_value > 0 else 0
+        total_deviation += prob_deviation
 
     avg_deviation = total_deviation / 11
     print(f"  Середнє відхилення від аналітичних значень: {avg_deviation:.2f}%")
